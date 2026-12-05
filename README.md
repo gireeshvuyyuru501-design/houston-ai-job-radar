@@ -104,3 +104,19 @@ a work model such as Hybrid as the location field.
 ## License
 
 [MIT](LICENSE)
+
+
+## Match and review demos
+
+### Dify match explainer
+
+In a saved Dify preview, a fictional job matched Python and FastAPI, flagged Kubernetes as a gap, and reported H-1B transfer support as unknown.
+
+<img width="893" height="521" alt="clipboard" src="https://github.com/user-attachments/assets/4cb79abd-6cae-4f2e-87b4-b75a374ede44" />
+
+
+### Make review log
+
+A manual run of Make’s Google Sheets module added the fictional record `DEMO-001` as row 2, with separate H-1B transfer and C2C fields and a Pending review status. The Make schedule is inactive.
+
+<img width="1279" height="529" alt="clipboard" src="https://github.com/user-attachments/assets/979cc9e3-dbee-4162-9cb9-4985d3fa4997" />
