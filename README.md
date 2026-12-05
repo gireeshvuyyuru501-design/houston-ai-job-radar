@@ -83,3 +83,24 @@ pytest
 ```
 
 `pytest` checks that a second sample refresh adds zero new jobs. It also mocks the Greenhouse HTTP call to check a repeated live refresh, a changed posting, and a failed request.
+
+## Tools
+
+Python, FastAPI, SQLite, Greenhouse Job Board API, Swagger UI, pytest, and Cursor.
+
+## Demo and screenshots
+
+[Demo video](demo/houston-ai-job-radar-demo.mp4) | [All screenshots](screenshots/README.md)
+
+| Live Greenhouse refresh | Greater Houston sample filter |
+| --- | --- |
+| ![Live Greenhouse feed refresh](screenshots/greenhouse-live-refresh.webp) | ![Fictional Houston listings and work authorization fields](screenshots/greater-houston-sample-filter.webp) |
+
+The live demo imported 539 records from one employer board. That is a board-wide count.
+The sample filter demonstrates the query against fictional jobs. The live title-query
+screenshot shows a known limitation of location-only filtering when a feed uses
+a work model such as Hybrid as the location field.
+
+## License
+
+[MIT](LICENSE)
