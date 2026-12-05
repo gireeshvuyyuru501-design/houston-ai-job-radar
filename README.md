@@ -132,3 +132,10 @@ Swagger shows the `POST /match` response with skill evidence, a Kubernetes gap, 
 The workflow canvas shows a manual trigger connected to an HTTP request for `POST /refresh`.
 
 ![n8n manual refresh workflow](https://github.com/user-attachments/assets/10b9be04-ba0f-402b-b53b-a0f29976c603)
+
+
+## Neon workflow cover
+
+Six demo steps from manual refresh to human review, alongside the live Greenhouse import and CrewAI match screenshots.
+
+<img width="1680" height="1150" alt="clipboard" src="https://github.com/user-attachments/assets/54444009-6d29-4ae2-a3f9-577e29a95685" />
