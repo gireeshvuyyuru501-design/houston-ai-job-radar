@@ -1,0 +1,85 @@
+# Houston AI Job Radar
+
+A local FastAPI app that stores a **sample feed** of three fictional Greater Houston AI job postings in SQLite.
+
+The feed is labeled sample data. The employers, openings, and links are not real.
+
+## What it does
+
+- `POST /refresh` imports the bundled sample feed and returns how many jobs were new, updated, or unchanged.
+- When `GREENHOUSE_BOARD_TOKEN` is set, the same refresh also imports that public Greenhouse board. Sample and live rows stay in one database and are deduplicated by `source` and `posting_id`.
+- `GET /jobs` lists stored jobs. `feed_kind` is `sample` or `live`. Live rows include the Greenhouse job ID as `posting_id`, plus `title`, `location`, `url` (the application URL), and `source_updated_at`.
+- A failed live request returns HTTP 502 with a message that starts with `Live Greenhouse feed failed`, and that refresh is not written.
+
+## Setup (Windows PowerShell)
+
+From this folder:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+If activation is blocked by execution policy, run this once for your user, then activate again:
+
+```powershell
+Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+```
+
+## Run the API
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+```
+
+Then open `http://127.0.0.1:8000/docs`.
+
+Import the sample jobs:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/refresh
+```
+
+List stored jobs:
+
+```powershell
+Invoke-RestMethod -Uri http://127.0.0.1:8000/jobs
+```
+
+The SQLite file is `jobs.db` in this folder unless `JOB_RADAR_DB` points somewhere else.
+
+## Enable the live Greenhouse feed (PowerShell)
+
+Set the public board token in the same window, then start the API. The token is the board slug from a URL such as `https://boards.greenhouse.io/your-board-token`. Restart uvicorn after you change the variable, because the running process keeps the environment it started with.
+
+```powershell
+$env:GREENHOUSE_BOARD_TOKEN = "your-board-token"
+.\.venv\Scripts\Activate.ps1
+uvicorn app.main:app --reload
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/refresh
+Invoke-RestMethod -Uri http://127.0.0.1:8000/jobs
+```
+
+Refresh then requests:
+
+```text
+https://boards-api.greenhouse.io/v1/boards/your-board-token/jobs?content=true
+```
+
+To go back to the sample feed only, clear the variable and start uvicorn again:
+
+```powershell
+Remove-Item Env:GREENHOUSE_BOARD_TOKEN
+uvicorn app.main:app --reload
+```
+
+## Test
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+pytest
+```
+
+`pytest` checks that a second sample refresh adds zero new jobs. It also mocks the Greenhouse HTTP call to check a repeated live refresh, a changed posting, and a failed request.
